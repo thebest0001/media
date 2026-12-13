@@ -1097,9 +1097,14 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             }
 
             else -> {
-                // Custom intent from MainScreenFragment
-                intent.getStringExtra("filepath")
-            }
+    // Custom intent from MainScreenFragment
+    // Only trust the raw 'filepath' extra when our own app launched us
+    if (callingActivity?.packageName == packageName)
+        intent.getStringExtra("filepath")
+    else
+        null
+}
+
         }
     }
 
