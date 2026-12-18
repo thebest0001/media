@@ -9,7 +9,7 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.net.Uri
 import android.os.Bundle
-import android.preference.PreferenceManager
+import `is`.xyz.mpv.profiles.ProfileManager
 import android.util.Log
 import android.view.View
 import androidx.activity.result.ActivityResultLauncher
@@ -165,8 +165,8 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
         if (!binding.switch1.isChecked)
             return
         binding.switch1.isChecked = false
-        with (PreferenceManager.getDefaultSharedPreferences(requireContext()).edit()) {
-            putString("MainScreenFragment_remember", type)
+with (ProfileManager.prefs(requireContext()).edit()) {
+    putString("MainScreenFragment_remember", type)
             if (data == null)
                 remove("MainScreenFragment_remember_data")
             else
@@ -176,8 +176,8 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
     }
 
     private fun restoreChoice() {
-        with (PreferenceManager.getDefaultSharedPreferences(requireContext())) {
-            restoreChoice(
+with (ProfileManager.prefs(requireContext())) {
+    restoreChoice(
                 getString("MainScreenFragment_remember", "") ?: "",
                 getString("MainScreenFragment_remember_data", "")
             )
