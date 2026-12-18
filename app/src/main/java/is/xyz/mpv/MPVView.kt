@@ -3,7 +3,7 @@ package `is`.xyz.mpv
 import android.content.Context
 import android.os.Build
 import android.os.Environment
-import android.preference.PreferenceManager
+import `is`.xyz.mpv.profiles.ProfileManager
 import android.util.AttributeSet
 import android.util.Log
 import android.view.*
@@ -17,8 +17,7 @@ import kotlin.reflect.KProperty
 
 internal class MPVView(context: Context, attrs: AttributeSet) : BaseMPVView(context, attrs) {
     override fun initOptions() {
-        val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context)
-
+val sharedPreferences = ProfileManager.prefs(context)
         // apply phone-optimized defaults
         MPVLib.setOptionString("profile", "fast")
 
@@ -104,6 +103,15 @@ internal class MPVView(context: Context, attrs: AttributeSet) : BaseMPVView(cont
         MPVLib.setOptionString("demuxer-max-bytes", "${cacheMegs * 1024 * 1024}")
         MPVLib.setOptionString("demuxer-max-back-bytes", "${cacheMegs * 1024 * 1024}")
         //
+        // Per-profile resume positions. The first profile returns null here, so mpv keeps
+// its default folder and existing resume data is preserved.
+ProfileManager.watchLaterDir(context)?.let { dir ->
+    // The option was renamed in newer mpv versions, so set both names.
+    // One of them may log an "unknown option" error, which is harmless.
+    MPVLib.setOptionString("watch-later-dir", dir.path)
+    MPVLib.setOptionString("watch-later-directory", dir.path)
+}
+
         val screenshotDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES)
         screenshotDir.mkdirs()
         MPVLib.setOptionString("screenshot-directory", screenshotDir.path)
