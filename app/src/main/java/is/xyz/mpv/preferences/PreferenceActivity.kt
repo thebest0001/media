@@ -13,7 +13,8 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.FragmentManager
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
-import androidx.preference.PreferenceManager
+import `is`.xyz.mpv.profiles.ProfileManager
+import `is`.xyz.mpv.profiles.useProfilePreferences
 import com.google.android.material.color.DynamicColors
 import `is`.xyz.mpv.R
 
@@ -25,7 +26,7 @@ class PreferenceActivity : AppCompatActivity(),
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        preferences = PreferenceManager.getDefaultSharedPreferences(this)
+        preferences = ProfileManager.prefs(this)
         preferences.registerOnSharedPreferenceChangeListener(this)
         supportFragmentManager.addOnBackStackChangedListener(this)
         if (preferences.getBoolean("material_you_theming", false))
@@ -109,12 +110,14 @@ class PreferenceActivity : AppCompatActivity(),
      */
     class SettingsFragment : PreferenceFragmentCompat() {
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
+            useProfilePreferences()
             setPreferencesFromResource(R.xml.preferences_root, rootKey)
         }
     }
 
     class GeneralPreference : PreferenceFragmentCompat() {
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
+            useProfilePreferences()
             setPreferencesFromResource(R.xml.pref_general, rootKey)
             // hide Material You on Android 11 or lower
             preferenceManager.findPreference<Preference>("material_you_theming")?.isVisible =
@@ -124,12 +127,14 @@ class PreferenceActivity : AppCompatActivity(),
 
     class VideoPreference : PreferenceFragmentCompat() {
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
+            useProfilePreferences()
             setPreferencesFromResource(R.xml.pref_video, rootKey)
         }
     }
 
     class UIPreference : PreferenceFragmentCompat() {
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
+            useProfilePreferences()
             setPreferencesFromResource(R.xml.pref_ui, rootKey)
             val packageManager = requireContext().packageManager
             if (!packageManager.hasSystemFeature(PackageManager.FEATURE_SCREEN_PORTRAIT))
@@ -139,6 +144,7 @@ class PreferenceActivity : AppCompatActivity(),
 
     class GesturePreference : PreferenceFragmentCompat() {
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
+            useProfilePreferences()
             setPreferencesFromResource(R.xml.pref_gestures, rootKey)
             val packageManager = requireContext().packageManager
             if (!packageManager.hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN)) {
@@ -150,6 +156,7 @@ class PreferenceActivity : AppCompatActivity(),
 
     class DeveloperPreference : PreferenceFragmentCompat() {
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
+            useProfilePreferences()
             setPreferencesFromResource(R.xml.pref_developer, rootKey)
         }
     }
