@@ -22,7 +22,7 @@ import android.util.Log
 import android.media.AudioManager
 import android.net.Uri
 import android.os.*
-import android.preference.PreferenceManager.getDefaultSharedPreferences
+import `is`.xyz.mpv.profiles.ProfileManager
 import android.support.v4.media.session.MediaSessionCompat
 import android.support.v4.media.session.PlaybackStateCompat
 import android.util.DisplayMetrics
@@ -487,7 +487,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
 
     private fun readSettings() {
         // FIXME: settings should be in their own class completely
-        val prefs = getDefaultSharedPreferences(applicationContext)
+        val prefs = ProfileManager.prefs(applicationContext)
         val getString: (String, Int) -> String = { key, defaultRes ->
             prefs.getString(key, resources.getString(defaultRes))!!
         }
@@ -520,8 +520,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     }
 
     private fun writeSettings() {
-        val prefs = getDefaultSharedPreferences(applicationContext)
-
+    val prefs = ProfileManager.prefs(applicationContext)
         with (prefs.edit()) {
             putBoolean("use_time_remaining", useTimeRemaining)
             if (rememberBrightness)
