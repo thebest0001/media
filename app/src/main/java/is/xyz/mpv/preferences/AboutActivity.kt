@@ -21,7 +21,7 @@ class AboutActivity : AppCompatActivity(), MPVLib.LogObserver {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val preferences = PreferenceManager.getDefaultSharedPreferences(this)
+        val preferences = ProfileManager.prefs(this)
         if (preferences.getBoolean("material_you_theming", false))
             DynamicColors.applyToActivityIfAvailable(this)
         enableEdgeToEdge()
