@@ -8,7 +8,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
-import android.preference.PreferenceManager
+import `is`.xyz.mpv.profiles.ProfileManager
 import android.util.Log
 import android.view.*
 import android.widget.PopupMenu
@@ -102,14 +102,14 @@ class FilePickerActivity : AppCompatActivity(), AbstractFilePickerFragment.OnFil
     }
 
     private fun getFilterState(): Boolean {
-        with (PreferenceManager.getDefaultSharedPreferences(this)) {
+        with (ProfileManager.prefs(this)) {
             // naming is a legacy leftover
             return getBoolean("MainActivity_filter_state", false)
         }
     }
 
     private fun saveFilterState(enabled: Boolean) {
-        with (PreferenceManager.getDefaultSharedPreferences(this).edit()) {
+        with (ProfileManager.prefs(this).edit()) {
             this.putBoolean("MainActivity_filter_state", enabled)
             apply()
         }
@@ -198,7 +198,7 @@ class FilePickerActivity : AppCompatActivity(), AbstractFilePickerFragment.OnFil
         }
 
         Log.v(TAG, "FilePickerActivity: showing file picker")
-        val sharedPrefs = PreferenceManager.getDefaultSharedPreferences(this)
+        val sharedPrefs = ProfileManager.prefs(this)
 
         if (getFilterState())
             fragment!!.filterPredicate = MEDIA_FILE_FILTER
