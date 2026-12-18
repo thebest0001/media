@@ -163,6 +163,7 @@ class PreferenceActivity : AppCompatActivity(),
 
     class AdvancePreference : PreferenceFragmentCompat() {
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
+            useProfilePreferences()
             setPreferencesFromResource(R.xml.pref_advanced, rootKey)
         }
     }
