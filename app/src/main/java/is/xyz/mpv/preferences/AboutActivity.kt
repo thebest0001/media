@@ -5,7 +5,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.preference.PreferenceManager
+import `is`.xyz.mpv.profiles.ProfileManager
 import com.google.android.material.color.DynamicColors
 import `is`.xyz.mpv.BuildConfig
 import `is`.xyz.mpv.MPVLib
