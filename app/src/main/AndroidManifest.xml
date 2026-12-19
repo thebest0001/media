@@ -32,6 +32,10 @@
             android:value="true" />
         <meta-data android:name="com.lge.support.SPLIT_WINDOW"
             android:value="true" />
+        <activity
+    android:name=".profiles.ProfilePickerActivity"
+    android:exported="false"
+    android:theme="@style/FilePickerTheme" />
 
         <activity
             android:name=".MPVActivity"
