@@ -1,0 +1,15 @@
+<resources>
+    <string name="profile_default_name">Default</string>
+    <string name="profile_whos_watching">Who\'s watching?</string>
+    <string name="profile_manage_hint">Hold OK (or long-press) a profile to edit or delete it</string>
+    <string name="profile_add">Add profile</string>
+    <string name="profile_edit">Edit profile</string>
+    <string name="profile_delete">Delete</string>
+    <string name="profile_delete_confirm">Delete \"%1$s\" along with its settings and resume positions?</string>
+    <string name="profile_name_hint">Name</string>
+    <string name="profile_name_empty">Enter a name</string>
+    <string name="profile_name_taken">That name is already used</string>
+    <string name="profile_ask_on_launch">Ask which profile to use at startup</string>
+    <string name="profile_switch">Switch profile</string>
+    <string name="profile_switch_current">Switch profile (%1$s)</string>
+</resources>
