@@ -17,6 +17,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import `is`.xyz.mpv.profiles.ProfileManager
+import `is`.xyz.mpv.profiles.ProfilePickerActivity
+
 
 class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
     private lateinit var binding: FragmentMainScreenBinding
@@ -115,6 +118,10 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
             saveChoice("") // will reset
             startActivity(Intent(context, PreferenceActivity::class.java))
         }
+binding.switchProfileBtn.setOnClickListener {
+    saveChoice("") // same as settingsBtn: resets "remember my choice"
+    startActivity(ProfilePickerActivity.intent(requireContext()))
+}
 
         if (BuildConfig.DEBUG) {
             binding.settingsBtn.setOnLongClickListener { showDebugMenu(); true }
@@ -147,6 +154,9 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
 
     override fun onResume() {
         super.onResume()
+        binding.switchProfileBtn.text = getString(
+    R.string.profile_switch_current, ProfileManager.active(requireContext()).name)
+
         if (firstRun) {
             restoreChoice()
         } else if (returningFromPlayer) {
