@@ -8,6 +8,12 @@ import androidx.appcompat.app.AppCompatActivity
 class MainActivity : AppCompatActivity(R.layout.activity_main) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (ProfilePickerActivity.shouldAskAtLaunch(this)) {
+    startActivity(ProfilePickerActivity.intent(this, startup = true))
+    finish()
+    return
+}
+
         supportActionBar?.setTitle(R.string.mpv_activity)
 
         showFirstLaunchMessage()
