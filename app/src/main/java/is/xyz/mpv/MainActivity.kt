@@ -4,15 +4,18 @@ import android.content.Context
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import `is`.xyz.mpv.profiles.ProfilePickerActivity
+
 
 class MainActivity : AppCompatActivity(R.layout.activity_main) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (ProfilePickerActivity.shouldAskAtLaunch(this)) {
+       if (savedInstanceState == null && ProfilePickerActivity.shouldAskAtLaunch(this)) {
     startActivity(ProfilePickerActivity.intent(this, startup = true))
     finish()
     return
 }
+
 
         supportActionBar?.setTitle(R.string.mpv_activity)
 
