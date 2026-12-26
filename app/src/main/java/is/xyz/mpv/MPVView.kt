@@ -22,7 +22,7 @@ val sharedPreferences = ProfileManager.prefs(context)
         MPVLib.setOptionString("profile", "fast")
 
         // vo
-        setVo(if (sharedPreferences.getBoolean("gpu_next", false))
+        setVo(if (sharedPreferences.getBoolean("gpu_next", true))
             "gpu-next"
         else
             "gpu")
