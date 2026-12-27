@@ -946,6 +946,11 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         // function (issue #963).
         when (event.keyCode) {
             // (no default binding)
+            KeyEvent.KEYCODE_MEDIA_REWIND ->
+    MPVLib.command(arrayOf("seek", "-10", "relative+exact"))
+KeyEvent.KEYCODE_MEDIA_FAST_FORWARD ->
+    MPVLib.command(arrayOf("seek", "10", "relative+exact"))
+
             KeyEvent.KEYCODE_CAPTIONS -> cycleSub()
             KeyEvent.KEYCODE_MEDIA_AUDIO_TRACK -> cycleAudio()
             KeyEvent.KEYCODE_INFO -> toggleControls()
