@@ -87,7 +87,7 @@ val sharedPreferences = ProfileManager.prefs(context)
             MPVLib.setOptionString("vd-lavc-fast", "yes")
             MPVLib.setOptionString("vd-lavc-skiploopfilter", "nonkey")
         }
-
+        MPVLib.setOptionString("hr-seek", "yes")
         MPVLib.setOptionString("gpu-context", "android")
         MPVLib.setOptionString("opengl-es", "yes")
         MPVLib.setOptionString("hwdec", hwdec)
